@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panadería La Esperanza - Catálogo</title>
+    <link rel="stylesheet" href="estilo.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="web-browser">
+    <header class="header">
+        <div class="header-nav">
+            <div class="foto-perfil">
+                <img src="imagenes/perfil_4.jpg" alt="Foto de perfil">
+            </div>
+            <h1>Panadería la Esperanza</h1>
+        </div>
+    </header>
+
+    <div class="search-bar-container">
+        <span class="material-icons search-icon">search</span>
+        <input type="text" placeholder="Buscar en el menú..." class="search-input">
+    </div>
+
+    <nav class="filters-nav">
+        <button class="filter-btn active">Recomendados</button>
+        <button class="filter-btn">Menú</button>
+        <button class="filter-btn">Promos Churro</button>
+        <button class="filter-btn">Dulces</button>
+        <button class="filter-btn">Salados</button>
+        <button class="filter-btn">Bebidas Frías</button>
+        <button class="filter-btn">Bebidas Calientes</button>
+        <button class="filter-btn">Combos XXL</button>
+        <button class="filter-btn">Nuevos</button>
+        <button class="filter-btn">Postres</button>
+        <button class="filter-btn">Veganos</button>
+        <button class="filter-btn">Para Niños</button>
+    </nav>
+
+    <main class="catalogo">	
+        <section class="category-section">
+            <h3>🥖 Panes Salados</h3> 
+            <div class="catalogo-grid">
+                
+                <div class="producto">
+                    <img src="imagenes/seccion1/canilla.jpg" alt="Pan Canilla">
+                    <div class="producto-info">
+                        <h3>Pan Canilla</h3>
+                        <p>Producción dimorzzas.</p>
+                        <span class="precio">$1.50 USD</span>
+                        <button class="btn-agregar" 
+                data-nombre="Pan Canillla" 
+                data-precio="1.50">
+            Agregar al Carrito</button> 
+                    </div>
+                </div>
+                
+                <div class="producto">
+                    <img src="imagenes/seccion1/sabado.jpg" alt="Pan Sabados">
+                    <div class="producto-info">
+                        <h3>Pan Sabados</h3>
+                        <p>Crosseries rel delizliczas.</p>
+                        <span class="precio">$0.75 USD</span>
+                        <button class="btn-agregar" 
+                data-nombre="Pan Sabado" 
+                data-precio="0.75">
+            Agregar al Carrito </button> 
+                    </div>
+                </div>
+                
+                <div class="producto">
+                    <img src="imagenes/seccion1/campesino.jpg" alt="Pan gostico">
+                    <div class="producto-info">
+                        <h3>Pan Gostico</h3>
+                        <span class="precio unavailable">Precio no disponible</span>
+                        <button class="btn-comprar unavailable">No Disponible</button> 
+                    </div>
+                </div>
+                
+                <div class="producto">
+                    <img src="imagenes/seccion1/andino.jpg" alt="Trenzas dulces">
+                    <div class="producto-info">
+                        <h3>Trenzas Dulces</h3>
+                        <span class="precio unavailable">Precio no disponible</span>
+                        <button class="btn-comprar unavailable">No Disponible</button> 
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="category-section">
+            <h3>🥨 Antojos Salados</h3> 
+            <div class="catalogo-grid">
+                
+                <div class="producto">
+                    <img src="imagenes/seccion2/cachitos.jpg" alt="Cachitos">
+                    <div class="producto-info">
+                        <h3>Cachitos</h3>
+                        <p>Producción dimorzzas.</p>
+                        <span class="precio">$1.50 USD</span>
+                        <button class="btn-agregar" 
+                data-nombre="Cachitos" 
+                data-precio="1.50">
+            Agregar al Carrito</button> 
+                    </div>
+                </div>
+                
+                <div class="producto">
+                    <img src="imagenes/seccion2/pan_jamon.jpg" alt="Pan de Jamon">
+                    <div class="producto-info">
+                        <h3>Pan de Jamon</h3>
+                        <p>Crosseries rel delizliczas.</p>
+                        <span class="precio">$0.75 USD</span>
+                        <button class="btn-agregar" 
+                data-nombre="Pan de Jamon" 
+                data-precio="0.75">
+            Agregar al Carrito</button> 
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        </main>
+
+    <footer id="contacto">
+        <p>Contacto: panaderia@esperanza.com | Tel: +58 000-0000000</p>
+    </footer>
+</div>
+
+<div class="boton-flotante-carrito" id="abrirModalCarrito">
+        <i class="fas fa-shopping-cart fa-2x"></i>
+        <span class="contador-carrito" id="contador">0</span>
+    </div>
+
+    <div class="modal-overlay" id="modalCarrito">
+        <div class="modal-container">
+            <span class="modal-close-btn" id="cerrarModalCarrito">&times;</span>
+            
+            <h2 class="text-2xl font-bold mb-4 text-center text-[#6a3826]">🛒 Resumen del Pedido</h2>
+            
+            <div id="displayPedidoID" class="text-sm font-medium text-gray-500 text-center mb-4"></div>
+            
+            <div class="user-inputs mb-4">
+                <input type="text" id="inputNombre" placeholder="Tu Nombre Completo (Requerido)" class="input-field" required>
+                <input type="text" id="inputDireccion" placeholder="Dirección de Envío/Retiro (Requerido)" class="input-field mt-2" required>
+            </div>
+            
+            <h3 class="font-bold text-lg border-b pb-1 mb-2 text-[#6a3826]">Productos:</h3>
+
+            <ul id="lista-carrito-modal">
+            </ul>
+            
+            <div id="total-carrito-modal">
+                Total: $0.00
+            </div>
+
+            <button id="btnComprar">Finalizar y Enviar a WhatsApp</button>
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-container text-center bg-white p-6 rounded-lg shadow-lg">
+            <span class="modal-close-btn" id="cerrarSuccessModal">&times;</span>
+            <h2 class="text-2xl font-bold mb-4 text-[#25d366]">¡Pedido Creado!</h2>
+            <p class="text-xl text-gray-800 mb-6">Tu pedido tiene la Referencia: 
+                <span id="successPedidoID" class="font-mono text-xl font-bold text-[#6a3826]"></span>
+            </p>
+            
+            <div class="text-left bg-[#f4e2d8] p-3 rounded-lg border-2 border-[#ff7f50] shadow-md mb-6">
+                <p class="font-bold text-[#6a3826] mb-2">Pasos a seguir:</p>
+                <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                    <li>Revisa que los datos sean correctos.</li>
+                    <li>Presiona el botón verde para *enviar el pedido*.</li>
+                    <li>Una vez en WhatsApp, el vendedor te responderá para confirmar el pago y el envío.</li>
+                </ol>
+            </div>
+
+            <button id="btnWhatsappFinal" class="py-3 px-4 w-full rounded-lg font-bold transition duration-150 shadow-md bg-[#25d366] hover:bg-[#1faa53] text-white">
+                <i class="fab fa-whatsapp mr-2"></i> Abrir y Enviar Pedido por WhatsApp
+            </button>
+            <button id="btnCerrarFinal" class="py-2 px-4 w-full mt-2 rounded-lg font-medium text-gray-800 bg-gray-300 hover:bg-gray-400 transition duration-150">
+                Cerrar
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
